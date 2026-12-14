@@ -57,7 +57,7 @@ export function Finale() {
         <div className="mv-container relative text-center">
           <div
             aria-hidden
-            className="absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/50 blur-[90px]"
+            className="absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-deep/50 blur-[90px]"
           />
           <p data-f1 className="mv-display mx-auto max-w-[1000px] text-[clamp(1.9rem,4.6vw,4.4rem)] leading-[1.02] text-balance">
             <SplitWords text="Ton futur dépend des personnes que tu rencontres aujourd'hui." />

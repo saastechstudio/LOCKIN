@@ -73,7 +73,7 @@ export function Hubs() {
     <section id="hubs" ref={ref} aria-labelledby="hubs-title" className="relative h-[230vh]">
       <div className="sticky top-0 flex h-[100svh] items-end pb-8 lg:items-center lg:pb-0">
         <div className="mv-container">
-          <div className="max-w-[520px] max-lg:mx-auto max-lg:rounded-3xl max-lg:bg-black/55 max-lg:p-5 max-lg:backdrop-blur-xl">
+          <div className="max-w-[520px] max-lg:mx-auto max-lg:rounded-3xl max-lg:bg-mv-deep/60 max-lg:p-5 max-lg:backdrop-blur-xl">
             <p data-hubs-reveal className="mv-eyebrow">
               Les hubs mondiaux
             </p>

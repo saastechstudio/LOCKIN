@@ -52,12 +52,12 @@ export function PlatformVisual() {
               y2={INNER[(i + 1) % INNER.length].y}
               stroke="rgba(255,255,255,0.18)"
             />
-            <circle cx={p.x} cy={p.y} r="6" fill="#000" stroke="#ffffff" strokeWidth="1.4" />
+            <circle cx={p.x} cy={p.y} r="6" fill="#06240f" stroke="#ffffff" strokeWidth="1.4" />
           </g>
         ))}
       </g>
       <circle cx="200" cy="200" r="62" fill="url(#pv-core)" className="mv-breathe" opacity="0.55" />
-      <circle cx="200" cy="200" r="26" fill="#000" stroke="rgba(255,255,255,0.7)" />
+      <circle cx="200" cy="200" r="26" fill="#06240f" stroke="rgba(255,255,255,0.7)" />
       <text x="200" y="205" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600" letterSpacing="2">
         IA
       </text>
@@ -71,7 +71,7 @@ export function TripVisual() {
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="tv-sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#000" />
+          <stop offset="0%" stopColor="#06240f" />
           <stop offset="70%" stopColor="#05361d" />
           <stop offset="100%" stopColor="#12d66f" stopOpacity="0.55" />
         </linearGradient>
@@ -92,8 +92,8 @@ export function TripVisual() {
         <rect x="20" y="20" width="360" height="236" fill="url(#tv-sky)" />
         <rect x="20" y="96" width="360" height="160" fill="url(#tv-glow)" />
         <circle cx="200" cy="256" r="70" fill="url(#tv-sun)" className="mv-breathe" />
-        <path d="M20 256 L92 214 L140 236 L196 196 L250 232 L300 206 L380 248 L380 256 Z" fill="#000" opacity="0.85" />
-        <rect x="20" y="256" width="360" height="124" fill="#010805" />
+        <path d="M20 256 L92 214 L140 236 L196 196 L250 232 L300 206 L380 248 L380 256 Z" fill="#06240f" opacity="0.85" />
+        <rect x="20" y="256" width="360" height="124" fill="#041a0b" />
         {Array.from({ length: 11 }, (_, i) => (
           <rect
             key={i}
@@ -167,7 +167,7 @@ export function InvestVisual() {
       ].map(({ p, label }) => (
         <g key={label}>
           <circle cx={p[0]} cy={p[1]} r="12" fill="#5cf2a0" opacity="0.18" className="mv-breathe" />
-          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#000" stroke="#c9ffdf" strokeWidth="1.6" />
+          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#06240f" stroke="#c9ffdf" strokeWidth="1.6" />
           <text x={p[0]} y={p[1] - 20} textAnchor="middle" fill="rgba(255,255,255,0.8)" fontSize="11" letterSpacing="2">
             {label.toUpperCase()}
           </text>

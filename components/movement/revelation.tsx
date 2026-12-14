@@ -51,7 +51,7 @@ export function Revelation() {
           {/* Halo sombre : le texte reste lisible devant le globe. */}
           <div
             aria-hidden
-            className="absolute top-1/2 left-1/2 -z-10 h-[70%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black/55 blur-[80px]"
+            className="absolute top-1/2 left-1/2 -z-10 h-[70%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-deep/55 blur-[80px]"
           />
           <h2 id="revelation-title" className="mv-display">
             <span data-r1 className="block text-[clamp(1.8rem,4.6vw,4.2rem)] text-white/80">

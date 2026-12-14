@@ -49,7 +49,7 @@ export function MovementNav() {
       style={{ transform: hidden ? "translateY(-110%)" : "translateY(0)" }}
     >
       <div
-        className={`transition-colors duration-700 ${solid ? "border-b border-white/[0.06] bg-black/40 backdrop-blur-2xl" : ""}`}
+        className={`transition-colors duration-700 ${solid ? "border-b border-white/[0.06] bg-mv-deep/50 backdrop-blur-2xl" : ""}`}
       >
         <nav aria-label="Navigation principale" className="mv-container flex h-[72px] items-center justify-between">
           <Link href="#hero" aria-label="LOCKIN, retour en haut" className="text-[13px] text-white">

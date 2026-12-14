@@ -56,7 +56,7 @@ function MemberCard() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #0b0b0d 0%, #0d1a12 40%, #0b0b0d 60%, #07170e 100%), radial-gradient(80% 60% at 100% 0%, rgba(92,242,160,0.25), transparent)",
+              "linear-gradient(135deg, #072812 0%, #0f3d1e 40%, #072812 60%, #0a3318 100%), radial-gradient(80% 60% at 100% 0%, rgba(92,242,160,0.25), transparent)",
           }}
         />
         <motion.div aria-hidden className="absolute inset-0" style={{ background: glare }} />

@@ -10,6 +10,10 @@
 
 :root {
   --mv-black: #000000;
+  /* Le fond : un vert forêt profond, éclairé de l'intérieur. */
+  --mv-bg: #0b2e17;
+  --mv-deep: #051c0c;
+  --mv-glow: #1f8f4a;
   --mv-white: #ffffff;
   --mv-mist: rgba(255, 255, 255, 0.62);
   --mv-faint: rgba(255, 255, 255, 0.38);
@@ -25,6 +29,9 @@
 
 @theme inline {
   --color-mv-black: var(--mv-black);
+  --color-mv-bg: var(--mv-bg);
+  --color-mv-deep: var(--mv-deep);
+  --color-mv-glow: var(--mv-glow);
   --color-mv-white: var(--mv-white);
   --color-mv-mist: var(--mv-mist);
   --color-mv-faint: var(--mv-faint);
@@ -38,7 +45,7 @@
 }
 
 .mv {
-  background: var(--mv-black);
+  background: var(--mv-bg);
   color: var(--mv-white);
   font-family: var(--font-geist), var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -129,12 +136,12 @@
   position: relative;
   background:
     linear-gradient(140deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.045)),
-    rgba(2, 10, 6, 0.55);
+    rgba(5, 32, 15, 0.5);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
     inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-    0 30px 80px -20px rgba(0, 0, 0, 0.8);
+    0 30px 80px -20px rgba(2, 16, 7, 0.75);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
@@ -280,12 +287,41 @@
   background:
     radial-gradient(60% 50% at 50% 45%, rgba(18, 214, 111, 0.16), transparent 70%),
     radial-gradient(40% 35% at 75% 75%, rgba(182, 255, 110, 0.07), transparent 70%),
-    radial-gradient(45% 40% at 20% 20%, rgba(11, 61, 34, 0.5), transparent 70%),
-    #000;
+    radial-gradient(45% 40% at 20% 20%, rgba(31, 143, 74, 0.35), transparent 70%),
+    var(--mv-bg);
 }
 
 .mv-vignette {
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(3, 20, 9, 0.7) 100%);
+}
+
+/* Lumière vivante : des nappes vertes qui dérivent lentement sur le fond. */
+.mv-aurora {
+  background:
+    radial-gradient(40% 35% at var(--mv-ax, 25%) 20%, rgba(46, 204, 113, 0.22), transparent 70%),
+    radial-gradient(45% 40% at var(--mv-bx, 80%) 75%, rgba(182, 255, 110, 0.1), transparent 70%),
+    radial-gradient(55% 45% at 50% 110%, rgba(18, 214, 111, 0.18), transparent 70%);
+  animation: mv-aurora 22s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+@property --mv-ax {
+  syntax: "<percentage>";
+  initial-value: 25%;
+  inherits: false;
+}
+
+@property --mv-bx {
+  syntax: "<percentage>";
+  initial-value: 80%;
+  inherits: false;
+}
+
+@keyframes mv-aurora {
+  to {
+    --mv-ax: 70%;
+    --mv-bx: 25%;
+  }
 }
 
 .mv-hairline {
@@ -399,6 +435,7 @@
   .mv-pulse-line,
   .mv-breathe,
   .mv-shimmer,
+  .mv-aurora,
   .mv-mint-text,
   .mv-green-text {
     animation: none;

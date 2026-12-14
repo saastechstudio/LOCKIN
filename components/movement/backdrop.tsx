@@ -35,6 +35,7 @@ export function UniverseBackdrop() {
           <UniverseCanvas mobile={env.mobile} reduced={env.reduced} />
         </div>
       ) : null}
+      <div className="mv-aurora absolute inset-0" />
       <div className="mv-vignette absolute inset-0" />
     </div>
   );

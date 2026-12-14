@@ -12,7 +12,7 @@ const LINKS = [
 
 export function MovementFooter() {
   return (
-    <footer className="relative border-t border-white/[0.06] bg-black/70 py-12 backdrop-blur-xl">
+    <footer className="relative border-t border-white/[0.06] bg-mv-deep/70 py-12 backdrop-blur-xl">
       <div className="mv-container flex flex-col items-center justify-between gap-8 md:flex-row">
         <LockinWordmark className="text-[13px] text-white" />
         <nav aria-label="Liens secondaires">
