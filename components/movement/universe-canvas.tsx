@@ -592,7 +592,7 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
         uniforms: { uOpacity: { value: 0 }, uGreen: { value: EMERALD.clone() } },
       }),
       // La Terre elle-même : un noir opaque qui masque le ciel derrière le globe.
-      occluder: new THREE.MeshBasicMaterial({ color: "#06240f", transparent: true, opacity: 0, depthWrite: false }),
+      occluder: new THREE.MeshBasicMaterial({ color: "#0f4f28", transparent: true, opacity: 0, depthWrite: false }),
       sky: new THREE.PointsMaterial({
         size: 0.18,
         color: "#e3fff0",
@@ -687,11 +687,11 @@ export default function UniverseCanvas({ mobile, reduced }: { mobile: boolean; r
       gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
       fallback={null}
     >
-      <color attach="background" args={["#0b2e17"]} />
+      <color attach="background" args={["#166534"]} />
       <World mobile={mobile} reduced={reduced} />
       {!mobile ? (
         <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur intensity={0.85} luminanceThreshold={0.32} luminanceSmoothing={0.35} radius={0.75} />
+          <Bloom mipmapBlur intensity={0.85} luminanceThreshold={0.45} luminanceSmoothing={0.35} radius={0.75} />
         </EffectComposer>
       ) : (
         <></>

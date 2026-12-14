@@ -11,8 +11,8 @@
 :root {
   --mv-black: #000000;
   /* Le fond : un vert forêt profond, éclairé de l'intérieur. */
-  --mv-bg: #0b2e17;
-  --mv-deep: #051c0c;
+  --mv-bg: #166534;
+  --mv-deep: #0e4423;
   --mv-glow: #1f8f4a;
   --mv-white: #ffffff;
   --mv-mist: rgba(255, 255, 255, 0.62);
@@ -97,7 +97,7 @@
 }
 
 .mv-mint-text {
-  background: linear-gradient(100deg, #12d66f 0%, var(--mv-lime) 22%, var(--mv-mint-soft) 40%, var(--mv-mint) 58%, #2be38a 78%, #12d66f 100%);
+  background: linear-gradient(100deg, #d9ffb0 0%, var(--mv-lime) 22%, #ffffff 42%, var(--mv-mint-soft) 62%, #8dffbf 82%, #d9ffb0 100%);
   background-size: 220% 100%;
   animation: mv-flow 9s ease-in-out infinite alternate;
   -webkit-background-clip: text;
@@ -136,7 +136,7 @@
   position: relative;
   background:
     linear-gradient(140deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.045)),
-    rgba(5, 32, 15, 0.5);
+    rgba(12, 60, 30, 0.42);
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
@@ -292,13 +292,13 @@
 }
 
 .mv-vignette {
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(3, 20, 9, 0.7) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(10, 52, 26, 0.55) 100%);
 }
 
 /* Lumière vivante : des nappes vertes qui dérivent lentement sur le fond. */
 .mv-aurora {
   background:
-    radial-gradient(40% 35% at var(--mv-ax, 25%) 20%, rgba(46, 204, 113, 0.22), transparent 70%),
+    radial-gradient(40% 35% at var(--mv-ax, 25%) 20%, rgba(74, 222, 128, 0.24), transparent 70%),
     radial-gradient(45% 40% at var(--mv-bx, 80%) 75%, rgba(182, 255, 110, 0.1), transparent 70%),
     radial-gradient(55% 45% at 50% 110%, rgba(18, 214, 111, 0.18), transparent 70%);
   animation: mv-aurora 22s ease-in-out infinite alternate;

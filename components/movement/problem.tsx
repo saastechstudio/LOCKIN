@@ -95,7 +95,7 @@ export function Problem() {
           className="absolute inset-0 opacity-0 mix-blend-screen"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 50%, transparent 30%, rgba(4,22,10,0.7) 80%)",
+              "repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 50%, transparent 30%, rgba(12,60,30,0.6) 80%)",
           }}
         />
 
