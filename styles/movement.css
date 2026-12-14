@@ -1,0 +1,399 @@
+/*
+ * LOCKIN — le mouvement (/mouvement). Expérience immersive.
+ *
+ * Noir absolu, blanc pur, or discret, bleu électrique. Verre liquide,
+ * lumière volumétrique. Utilitaires préfixés mv- : ils ne croisent ni le
+ * club (club-*) ni le Life OS (lk-*). Importé depuis app/globals.css.
+ */
+
+:root {
+  --mv-black: #000000;
+  --mv-white: #ffffff;
+  --mv-mist: rgba(255, 255, 255, 0.62);
+  --mv-faint: rgba(255, 255, 255, 0.38);
+  --mv-line: rgba(255, 255, 255, 0.1);
+  --mv-gold: #d8b46a;
+  --mv-gold-soft: #f1dfb4;
+  --mv-blue: #3b7bff;
+  --mv-blue-soft: #8fb2ff;
+  --mv-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-mv-black: var(--mv-black);
+  --color-mv-white: var(--mv-white);
+  --color-mv-mist: var(--mv-mist);
+  --color-mv-faint: var(--mv-faint);
+  --color-mv-line: var(--mv-line);
+  --color-mv-gold: var(--mv-gold);
+  --color-mv-gold-soft: var(--mv-gold-soft);
+  --color-mv-blue: var(--mv-blue);
+  --color-mv-blue-soft: var(--mv-blue-soft);
+}
+
+.mv {
+  background: var(--mv-black);
+  color: var(--mv-white);
+  font-family: var(--font-geist), var(--font-inter), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.mv ::selection {
+  background: var(--mv-gold);
+  color: var(--mv-black);
+}
+
+.mv-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 56px);
+}
+
+/* ---- Typographie ---- */
+
+.mv-display {
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.mv-serif {
+  font-family: var(--font-instrument), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.mv-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--mv-faint);
+}
+
+.mv-h2 {
+  font-size: clamp(2.6rem, 6.4vw, 6.2rem);
+}
+
+.mv-w {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.mv-gold-text {
+  background: linear-gradient(100deg, #b88f45 0%, var(--mv-gold-soft) 45%, var(--mv-gold) 60%, #a77d36 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.mv-blue-text {
+  background: linear-gradient(100deg, var(--mv-blue-soft) 0%, #ffffff 40%, var(--mv-blue) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Lumière qui balaie le logo : chaque lettre porte sa bande dorée,
+ * décalée par --i ; --sheen (sur le parent) est piloté par GSAP. */
+.mv-sheen-l {
+  background: linear-gradient(105deg, transparent 40%, var(--mv-gold-soft) 50%, transparent 60%) no-repeat #ffffff;
+  background-size: 300% 100%;
+  background-position: calc(var(--sheen, 90%) + var(--i, 0) * 12%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- Verre liquide ---- */
+
+.mv-glass {
+  position: relative;
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.045)),
+    rgba(6, 7, 12, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 30px 80px -20px rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.mv-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.09), transparent 50%);
+}
+
+/* Bordure vivante : or et bleu qui tournent autour de la carte. */
+@property --mv-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.mv-aura {
+  position: relative;
+  isolation: isolate;
+}
+
+.mv-aura::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--mv-angle),
+    transparent 0deg,
+    var(--mv-gold) 60deg,
+    transparent 140deg,
+    var(--mv-blue) 230deg,
+    transparent 320deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: mv-spin 7s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes mv-spin {
+  to {
+    --mv-angle: 360deg;
+  }
+}
+
+/* ---- Boutons ---- */
+
+.mv-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 56px;
+  padding-inline: 30px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transition:
+    transform 0.5s var(--mv-ease),
+    box-shadow 0.5s var(--mv-ease),
+    background-color 0.4s var(--mv-ease),
+    color 0.4s var(--mv-ease);
+  will-change: transform;
+}
+
+.mv-btn:focus-visible {
+  outline: 2px solid var(--mv-gold);
+  outline-offset: 4px;
+}
+
+.mv-btn-primary {
+  background: var(--mv-white);
+  color: var(--mv-black);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    0 10px 40px -8px rgba(59, 123, 255, 0.55),
+    0 0 80px -10px rgba(216, 180, 106, 0.35);
+}
+
+.mv-btn-primary:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.6),
+    0 14px 60px -6px rgba(59, 123, 255, 0.8),
+    0 0 120px -10px rgba(216, 180, 106, 0.55);
+}
+
+.mv-btn-ghost {
+  color: var(--mv-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mv-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.mv-btn-giant {
+  height: clamp(72px, 9vw, 112px);
+  padding-inline: clamp(36px, 6vw, 84px);
+  font-size: clamp(14px, 1.4vw, 19px);
+  letter-spacing: 0.24em;
+}
+
+/* ---- Matière ---- */
+
+.mv-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: mv-grain 1s steps(6) infinite;
+}
+
+@keyframes mv-grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Fond de secours (avant WebGL, ou sans WebGL). */
+.mv-sky {
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(59, 123, 255, 0.14), transparent 70%),
+    radial-gradient(40% 35% at 70% 70%, rgba(216, 180, 106, 0.06), transparent 70%),
+    #000;
+}
+
+.mv-vignette {
+  background: radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.75) 100%);
+}
+
+.mv-hairline {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  height: 1px;
+}
+
+/* ---- Défilement infini des témoignages ---- */
+
+.mv-marquee {
+  display: flex;
+  width: max-content;
+  gap: 20px;
+  animation: mv-marquee var(--mv-marquee-duration, 60s) linear infinite;
+}
+
+.mv-marquee[data-reverse] {
+  animation-direction: reverse;
+}
+
+.mv-marquee-wrap:hover .mv-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes mv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.mv-mask-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+/* ---- Visuels des piliers ---- */
+
+.mv-orbit {
+  transform-origin: 200px 200px;
+  animation: mv-rotate 60s linear infinite;
+}
+
+.mv-orbit[data-reverse] {
+  animation-duration: 90s;
+  animation-direction: reverse;
+}
+
+@keyframes mv-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mv-pulse-line {
+  stroke-dasharray: 4 14;
+  animation: mv-dash 3s linear infinite;
+}
+
+@keyframes mv-dash {
+  to {
+    stroke-dashoffset: -72;
+  }
+}
+
+.mv-breathe {
+  animation: mv-breathe 4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes mv-breathe {
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+.mv-shimmer {
+  animation: mv-shimmer 5s ease-in-out infinite;
+}
+
+@keyframes mv-shimmer {
+  50% {
+    opacity: 0.25;
+    transform: translateX(12px);
+  }
+}
+
+/* ---- Révélations sans JS ----
+ * Les éléments .mv-pre attendent l'intro GSAP. Si le script ne tourne pas,
+ * ils apparaissent d'eux-mêmes au bout de 7 s : rien n'est jamais caché.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .mv-pre {
+    opacity: 0;
+    animation: mv-failsafe 0.01s linear 7s forwards;
+  }
+}
+
+@keyframes mv-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-grain,
+  .mv-marquee,
+  .mv-aura::after,
+  .mv-orbit,
+  .mv-pulse-line,
+  .mv-breathe,
+  .mv-shimmer {
+    animation: none;
+  }
+
+  .mv-marquee {
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}
+
+@keyframes mv-cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}

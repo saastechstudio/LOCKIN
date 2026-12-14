@@ -3,6 +3,7 @@
 
 @import "../styles/animations.css";
 @import "../styles/club.css";
+@import "../styles/movement.css";
 
 @custom-variant dark (&:is(.dark *));
 
