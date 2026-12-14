@@ -56,7 +56,7 @@ function MemberCard() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #072812 0%, #0f3d1e 40%, #072812 60%, #0a3318 100%), radial-gradient(80% 60% at 100% 0%, rgba(92,242,160,0.25), transparent)",
+              "linear-gradient(135deg, #0a0a0a 0%, #161616 40%, #0a0a0a 60%, #0c1a12 100%), radial-gradient(80% 60% at 100% 0%, rgba(92,242,160,0.25), transparent)",
           }}
         />
         <motion.div aria-hidden className="absolute inset-0" style={{ background: glare }} />
@@ -117,10 +117,10 @@ export function Membership() {
             {MEMBERSHIP_PRICE_EUR}€.
           </p>
           <div className="mt-8 space-y-2 text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight">
-            <p data-price-line className="text-white/70">Moins qu&apos;un abonnement streaming.</p>
-            <p data-price-line className="mv-serif text-white">Plus précieux qu&apos;une année passée seul.</p>
+            <p data-price-line className="text-mv-ink/70">Moins qu&apos;un abonnement streaming.</p>
+            <p data-price-line className="mv-serif text-mv-ink">Plus précieux qu&apos;une année passée seul.</p>
           </div>
-          <p data-price-line className="mt-8 max-w-[34rem] text-[15px] leading-relaxed text-white/55">
+          <p data-price-line className="mt-8 max-w-[34rem] text-[15px] leading-relaxed text-mv-ink/55">
             Ce n&apos;est pas une dépense. C&apos;est une clé : celle d&apos;un réseau mondial de personnes qui avancent.
             Soit {perMonth} € par mois, pour une année entière entouré des bonnes personnes.
           </p>
@@ -135,10 +135,10 @@ export function Membership() {
             <MemberCard />
           </div>
           <div className="mv-glass rounded-3xl p-6 sm:p-7">
-            <p className="text-[10px] tracking-[0.3em] text-white/40 uppercase">Ta clé ouvre</p>
+            <p className="text-[10px] tracking-[0.3em] text-mv-ink/40 uppercase">Ta clé ouvre</p>
             <ul data-opens className="mt-4 space-y-3">
               {KEY_OPENS.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[15px] text-white/85">
+                <li key={item} className="flex items-start gap-3 text-[15px] text-mv-ink/85">
                   <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-mv-mint shadow-[0_0_10px_rgba(92,242,160,0.9)]" />
                   {item}
                 </li>

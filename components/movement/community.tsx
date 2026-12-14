@@ -20,7 +20,7 @@ const GRADIENTS = [
 function Card({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number }) {
   return (
     <figure className="mv-glass flex w-[min(84vw,380px)] shrink-0 flex-col justify-between rounded-[28px] p-6 sm:p-7">
-      <blockquote className="text-[16px] leading-relaxed text-white/85">« {t.quote} »</blockquote>
+      <blockquote className="text-[16px] leading-relaxed text-mv-ink/85">« {t.quote} »</blockquote>
       <figcaption className="mt-6 flex items-center gap-3">
         <span
           aria-hidden
@@ -30,8 +30,8 @@ function Card({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number }) {
           {t.name.slice(0, 1)}
         </span>
         <span className="min-w-0 flex-1">
-          <span className="block text-[14px] font-medium text-white">{t.name}</span>
-          <span className="block text-[12px] text-white/45">{t.city}</span>
+          <span className="block text-[14px] font-medium text-mv-ink">{t.name}</span>
+          <span className="block text-[12px] text-mv-ink/45">{t.city}</span>
         </span>
         <span className="rounded-full border border-mv-mint/30 px-2.5 py-1 text-[10px] tracking-[0.16em] text-mv-mint-soft uppercase">
           {t.tag}
@@ -102,7 +102,7 @@ export function Community() {
         </h2>
 
         <div data-values className="mx-auto mt-16 max-w-[900px] text-center">
-          <p className="text-[13px] tracking-[0.2em] text-white/40 uppercase">
+          <p className="text-[13px] tracking-[0.2em] text-mv-ink/40 uppercase">
             Sans gourou · Sans promesses irréalistes · Sans mentalité sectaire
           </p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2.5">
@@ -110,7 +110,7 @@ export function Community() {
               <li
                 key={v}
                 data-value
-                className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-[14px] text-white backdrop-blur-md"
+                className="rounded-full border border-mv-ink/15 bg-mv-ink/[0.04] px-5 py-2.5 text-[14px] text-mv-ink backdrop-blur-md"
               >
                 {v}
               </li>
@@ -124,7 +124,7 @@ export function Community() {
         <Row items={TESTIMONIALS.slice(half)} reverse offset={half} />
       </div>
       {TESTIMONIALS_ARE_ILLUSTRATIVE ? (
-        <p className="mv-container mt-6 text-center text-[11px] text-white/30">
+        <p className="mv-container mt-6 text-center text-[11px] text-mv-ink/30">
           Témoignages illustratifs, en attendant les histoires des premiers membres.
         </p>
       ) : null}

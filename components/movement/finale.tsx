@@ -57,12 +57,12 @@ export function Finale() {
         <div className="mv-container relative text-center">
           <div
             aria-hidden
-            className="absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-deep/50 blur-[90px]"
+            className="absolute top-1/2 left-1/2 -z-10 h-[80%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/75 blur-[90px]"
           />
           <p data-f1 className="mv-display mx-auto max-w-[1000px] text-[clamp(1.9rem,4.6vw,4.4rem)] leading-[1.02] text-balance">
             <SplitWords text="Ton futur dépend des personnes que tu rencontres aujourd'hui." />
           </p>
-          <p data-f2 className="mv-serif mt-6 text-[clamp(1.6rem,3.4vw,3rem)] text-white/80">Trouve ton environnement.</p>
+          <p data-f2 className="mv-serif mt-6 text-[clamp(1.6rem,3.4vw,3rem)] text-mv-ink/80">Trouve ton environnement.</p>
           <p data-f3 className="mt-2 text-[clamp(1rem,1.6vw,1.25rem)] tracking-[0.3em] text-mv-mint-soft uppercase">
             Rejoins le mouvement.
           </p>

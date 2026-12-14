@@ -72,11 +72,11 @@ export function Pillars() {
       );
       const path = panel.querySelector("[data-draw]");
       if (path) tl.fromTo(path, { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8 }, at + 0.4);
-      tl.to(root.querySelectorAll(`[data-dot="${i}"]`), { backgroundColor: "#ffffff", scale: 1.6, duration: 0.3 }, at + 0.3);
+      tl.to(root.querySelectorAll(`[data-dot="${i}"]`), { backgroundColor: "#0a0a0a", scale: 1.6, duration: 0.3 }, at + 0.3);
       if (i < panels.length - 1) {
         tl.to(panel, { z: 700, opacity: 0, rotateX: -6, duration: 0.8, ease: "power2.in" }, at + 1.35);
         tl.to(ambients[i], { opacity: 0, duration: 0.6 }, at + 1.35);
-        tl.to(root.querySelectorAll(`[data-dot="${i}"]`), { backgroundColor: "rgba(255,255,255,0.2)", scale: 1, duration: 0.3 }, at + 1.5);
+        tl.to(root.querySelectorAll(`[data-dot="${i}"]`), { backgroundColor: "rgba(10,10,10,0.2)", scale: 1, duration: 0.3 }, at + 1.5);
       }
     });
     tl.to({}, { duration: 0.6 });
@@ -87,7 +87,7 @@ export function Pillars() {
       <div data-pillars-head className="mv-container pt-[18vh] pb-[8vh] text-center lg:pb-0">
         <p className="mv-eyebrow">Comment LOCKIN fonctionne</p>
         <h2 id="piliers-title" className="mv-display mv-h2 mt-6 text-balance">
-          Trois piliers. <span className="mv-serif !font-normal text-white/70">Un seul environnement.</span>
+          Trois piliers. <span className="mv-serif !font-normal text-mv-ink/70">Un seul environnement.</span>
         </h2>
       </div>
 
@@ -122,9 +122,9 @@ export function Pillars() {
                       <h3 id={`pilier-${p.id}`} className="mv-display mt-5 text-[clamp(2.4rem,5.2vw,5rem)]">
                         {p.name}
                       </h3>
-                      <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed text-white/70">{p.lead}</p>
+                      <p className="mt-5 max-w-[30rem] text-[17px] leading-relaxed text-mv-ink/70">{p.lead}</p>
                       {"destinations" in p ? (
-                        <p className="mt-6 text-[13px] tracking-[0.22em] text-white uppercase">
+                        <p className="mt-6 text-[13px] tracking-[0.22em] text-mv-ink uppercase">
                           {p.destinations.join("  ·  ")}
                         </p>
                       ) : null}
@@ -133,7 +133,7 @@ export function Pillars() {
                           <li
                             key={item}
                             data-chip
-                            className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-[12.5px] text-white/85"
+                            className="rounded-full border border-mv-ink/12 bg-mv-ink/[0.04] px-3.5 py-1.5 text-[12.5px] text-mv-ink/85"
                           >
                             {item}
                           </li>
@@ -151,7 +151,7 @@ export function Pillars() {
 
           <div aria-hidden className="absolute bottom-10 left-1/2 hidden -translate-x-1/2 items-center gap-3 lg:flex">
             {PILLARS.map((p, i) => (
-              <span key={p.id} data-dot={i} className="size-1.5 rounded-full bg-white/20" />
+              <span key={p.id} data-dot={i} className="size-1.5 rounded-full bg-mv-ink/20" />
             ))}
           </div>
         </div>

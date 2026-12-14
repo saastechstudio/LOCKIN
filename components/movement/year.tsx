@@ -14,7 +14,7 @@ function Track({ kind }: { kind: (typeof YEAR_ROWS)[number]["kind"] }) {
       <div className="relative h-3">
         <span
           data-fill
-          className="absolute inset-y-[5px] left-0 w-full origin-left rounded-full bg-gradient-to-r from-mv-green via-mv-green-soft to-white shadow-[0_0_20px_rgba(18,214,111,0.7)]"
+          className="absolute inset-y-[5px] left-0 w-full origin-left rounded-full bg-gradient-to-r from-mv-green via-mv-green-soft to-mv-ink shadow-[0_0_20px_rgba(18,214,111,0.7)]"
         />
       </div>
     );
@@ -22,7 +22,7 @@ function Track({ kind }: { kind: (typeof YEAR_ROWS)[number]["kind"] }) {
   const n = kind === "monthly" ? 12 : kind === "trips" ? 10 : 1;
   return (
     <div className="relative h-3">
-      <span className="absolute inset-y-[5px] left-0 w-full rounded-full bg-white/[0.06]" />
+      <span className="absolute inset-y-[5px] left-0 w-full rounded-full bg-mv-ink/[0.06]" />
       {Array.from({ length: n }, (_, i) => {
         const left = kind === "summit" ? 96 : ((i + 0.5) / n) * 100;
         return (
@@ -35,7 +35,7 @@ function Track({ kind }: { kind: (typeof YEAR_ROWS)[number]["kind"] }) {
                 ? "size-5 bg-mv-mint shadow-[0_0_30px_8px_rgba(92,242,160,0.55)]"
                 : kind === "trips"
                   ? "size-2.5 rotate-45 !rounded-[2px] bg-mv-mint-soft shadow-[0_0_14px_rgba(201,255,223,0.7)]"
-                  : "size-2 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
+                  : "size-2 bg-mv-ink shadow-[0_0_12px_rgba(0,196,106,0.6)]"
             }`}
             style={{ left: `${left}%` }}
           />
@@ -80,7 +80,7 @@ export function Year() {
         <div data-year-head className="text-center">
           <p className="mv-eyebrow">Le rythme</p>
           <h2 id="annee-title" className="mv-display mv-h2 mt-6">
-            Une année <span className="mv-serif !font-normal text-white/70">dans</span> LOCKIN
+            Une année <span className="mv-serif !font-normal text-mv-ink/70">dans</span> LOCKIN
           </h2>
         </div>
 
@@ -90,7 +90,7 @@ export function Year() {
             <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[320px] hidden lg:block">
               <span
                 data-head
-                className="absolute inset-y-0 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/70 to-transparent shadow-[0_0_24px_4px_rgba(154,247,195,0.45)]"
+                className="absolute inset-y-0 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-mv-ink/60 to-transparent shadow-[0_0_24px_4px_rgba(154,247,195,0.45)]"
                 style={{ left: "0%" }}
               />
             </div>
@@ -98,7 +98,7 @@ export function Year() {
             <div className="flex flex-col gap-9">
               <div className="flex lg:gap-10">
                 <div className="hidden w-[280px] shrink-0 lg:block" />
-                <div className="flex flex-1 justify-between px-1 text-[10px] tracking-[0.25em] text-white/35">
+                <div className="flex flex-1 justify-between px-1 text-[10px] tracking-[0.25em] text-mv-ink/35">
                   {MONTHS.map((m, i) => (
                     <span key={i}>{m}</span>
                   ))}
@@ -109,8 +109,8 @@ export function Year() {
                 <div key={row.title} className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
                   <div className="lg:w-[280px] lg:shrink-0">
                     <p className="text-[10px] tracking-[0.3em] text-mv-mint uppercase">{row.cadence}</p>
-                    <p className="mt-1.5 text-[18px] font-medium text-white">{row.title}</p>
-                    <p className="mt-1 text-[13px] text-white/45">{row.detail}</p>
+                    <p className="mt-1.5 text-[18px] font-medium text-mv-ink">{row.title}</p>
+                    <p className="mt-1 text-[13px] text-mv-ink/45">{row.detail}</p>
                   </div>
                   <div className="flex-1">
                     <Track kind={row.kind} />

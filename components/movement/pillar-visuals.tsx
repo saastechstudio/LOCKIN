@@ -28,15 +28,15 @@ export function PlatformVisual() {
           <stop offset="100%" stopColor="#9af7c3" stopOpacity="0.7" />
         </linearGradient>
       </defs>
-      <circle cx="200" cy="200" r="92" fill="none" stroke="rgba(255,255,255,0.08)" />
-      <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(255,255,255,0.06)" strokeDasharray="2 6" />
+      <circle cx="200" cy="200" r="92" fill="none" stroke="rgba(10,10,10,0.08)" />
+      <circle cx="200" cy="200" r="168" fill="none" stroke="rgba(10,10,10,0.06)" strokeDasharray="2 6" />
       <g className="mv-orbit">
         {OUTER.map((p, i) => {
           const q = INNER[Math.floor(i / 2)];
           return (
             <g key={i}>
               <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="url(#pv-line)" strokeWidth="1" className="mv-pulse-line" />
-              <circle cx={p.x} cy={p.y} r={i % 4 === 0 ? 5 : 3.2} fill={i % 5 === 0 ? "#5cf2a0" : "#ffffff"} opacity={0.9} />
+              <circle cx={p.x} cy={p.y} r={i % 4 === 0 ? 5 : 3.2} fill={i % 5 === 0 ? "#00c46a" : "#0a0a0a"} opacity={0.9} />
             </g>
           );
         })}
@@ -44,20 +44,20 @@ export function PlatformVisual() {
       <g className="mv-orbit" data-reverse="">
         {INNER.map((p, i) => (
           <g key={i}>
-            <line x1="200" y1="200" x2={p.x} y2={p.y} stroke="rgba(154,247,195,0.5)" strokeWidth="1.2" className="mv-pulse-line" />
+            <line x1="200" y1="200" x2={p.x} y2={p.y} stroke="rgba(0,196,106,0.6)" strokeWidth="1.2" className="mv-pulse-line" />
             <line
               x1={p.x}
               y1={p.y}
               x2={INNER[(i + 1) % INNER.length].x}
               y2={INNER[(i + 1) % INNER.length].y}
-              stroke="rgba(255,255,255,0.18)"
+              stroke="rgba(10,10,10,0.18)"
             />
-            <circle cx={p.x} cy={p.y} r="6" fill="#06240f" stroke="#ffffff" strokeWidth="1.4" />
+            <circle cx={p.x} cy={p.y} r="6" fill="#ffffff" stroke="#0a0a0a" strokeWidth="1.4" />
           </g>
         ))}
       </g>
       <circle cx="200" cy="200" r="62" fill="url(#pv-core)" className="mv-breathe" opacity="0.55" />
-      <circle cx="200" cy="200" r="26" fill="#06240f" stroke="rgba(255,255,255,0.7)" />
+      <circle cx="200" cy="200" r="26" fill="#0a0a0a" stroke="#00c46a" />
       <text x="200" y="205" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="600" letterSpacing="2">
         IA
       </text>
@@ -143,20 +143,20 @@ export function InvestVisual() {
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="iv-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#5cf2a0" stopOpacity="0.35" />
+          <stop offset="0%" stopColor="#00c46a" stopOpacity="0.28" />
           <stop offset="100%" stopColor="#5cf2a0" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="iv-line" x1="0" x2="1">
-          <stop offset="0%" stopColor="#9af7c3" />
-          <stop offset="60%" stopColor="#c9ffdf" />
-          <stop offset="100%" stopColor="#5cf2a0" />
+          <stop offset="0%" stopColor="#0a0a0a" />
+          <stop offset="60%" stopColor="#00a85a" />
+          <stop offset="100%" stopColor="#00e07a" />
         </linearGradient>
       </defs>
       {Array.from({ length: 7 }, (_, i) => (
-        <line key={`h${i}`} x1="40" x2="360" y1={80 + i * 42} y2={80 + i * 42} stroke="rgba(255,255,255,0.06)" />
+        <line key={`h${i}`} x1="40" x2="360" y1={80 + i * 42} y2={80 + i * 42} stroke="rgba(10,10,10,0.08)" />
       ))}
       {Array.from({ length: 9 }, (_, i) => (
-        <line key={`v${i}`} y1="80" y2="332" x1={40 + i * 40} x2={40 + i * 40} stroke="rgba(255,255,255,0.04)" />
+        <line key={`v${i}`} y1="80" y2="332" x1={40 + i * 40} x2={40 + i * 40} stroke="rgba(10,10,10,0.05)" />
       ))}
       <path d={`${d} L360 332 L40 332 Z`} fill="url(#iv-area)" />
       <path d={d} fill="none" stroke="url(#iv-line)" strokeWidth="2.4" strokeLinejoin="round" pathLength={1} data-draw />
@@ -167,8 +167,8 @@ export function InvestVisual() {
       ].map(({ p, label }) => (
         <g key={label}>
           <circle cx={p[0]} cy={p[1]} r="12" fill="#5cf2a0" opacity="0.18" className="mv-breathe" />
-          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#06240f" stroke="#c9ffdf" strokeWidth="1.6" />
-          <text x={p[0]} y={p[1] - 20} textAnchor="middle" fill="rgba(255,255,255,0.8)" fontSize="11" letterSpacing="2">
+          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#ffffff" stroke="#00a85a" strokeWidth="1.6" />
+          <text x={p[0]} y={p[1] - 20} textAnchor="middle" fill="rgba(10,10,10,0.75)" fontSize="11" letterSpacing="2">
             {label.toUpperCase()}
           </text>
         </g>

@@ -92,10 +92,10 @@ export function Problem() {
         <div
           data-static
           aria-hidden
-          className="absolute inset-0 opacity-0 mix-blend-screen"
+          className="absolute inset-0 opacity-0 mix-blend-multiply"
           style={{
             backgroundImage:
-              "repeating-linear-gradient(0deg, rgba(255,255,255,0.035) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 50%, transparent 30%, rgba(12,60,30,0.6) 80%)",
+              "repeating-linear-gradient(0deg, rgba(10,10,10,0.05) 0 1px, transparent 1px 3px), radial-gradient(circle at 50% 50%, transparent 30%, rgba(10,10,10,0.12) 85%)",
           }}
         />
 
@@ -109,12 +109,12 @@ export function Problem() {
                 className={`mv-glass absolute flex w-[min(70vw,300px)] items-center gap-3 rounded-2xl px-4 py-3 ${i >= 6 ? "max-sm:hidden" : ""}`}
                 style={{ left: `${s.x}%`, top: `${s.y}%`, filter: `blur(${s.blur}px)`, rotate: `${s.rot}deg` }}
               >
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-white/10 text-[11px] font-semibold text-white/80">
+                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-mv-ink/10 text-[11px] font-semibold text-mv-ink/80">
                   {n.app.slice(0, 1)}
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[10px] tracking-[0.18em] text-white/40 uppercase">{n.app}</span>
-                  <span className="block truncate text-[13px] text-white/85">{n.text}</span>
+                  <span className="block text-[10px] tracking-[0.18em] text-mv-ink/40 uppercase">{n.app}</span>
+                  <span className="block truncate text-[13px] text-mv-ink/85">{n.text}</span>
                 </span>
               </li>
             );
@@ -123,9 +123,9 @@ export function Problem() {
 
         {/* Toi. */}
         <div data-you aria-hidden className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <span data-you-ring className="absolute inset-0 m-auto size-4 rounded-full border border-white/50" />
-          <span className="relative block size-2.5 rounded-full bg-white shadow-[0_0_24px_6px_rgba(255,255,255,0.45)]" />
-          <span className="absolute top-6 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.4em] text-white/50 uppercase">
+          <span data-you-ring className="absolute inset-0 m-auto size-4 rounded-full border border-mv-ink/50" />
+          <span className="relative block size-2.5 rounded-full bg-mv-ink shadow-[0_0_24px_6px_rgba(0,196,106,0.45)]" />
+          <span className="absolute top-6 left-1/2 -translate-x-1/2 text-[10px] tracking-[0.4em] text-mv-ink/50 uppercase">
             toi
           </span>
         </div>
@@ -158,9 +158,9 @@ export function Problem() {
               <div key={s.value} data-stat className="mv-glass rounded-3xl p-5 sm:p-7">
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
-                  <span className="mv-display block text-[clamp(2.4rem,5vw,4rem)] text-white">{s.value}</span>
-                  <span className="mt-2 block text-[15px] leading-snug text-white/75">{s.label}</span>
-                  <span className="mt-3 block text-[11px] text-white/35">Source : {s.source}</span>
+                  <span className="mv-display block text-[clamp(2.4rem,5vw,4rem)] text-mv-ink">{s.value}</span>
+                  <span className="mt-2 block text-[15px] leading-snug text-mv-ink/75">{s.label}</span>
+                  <span className="mt-3 block text-[11px] text-mv-ink/35">Source : {s.source}</span>
                 </dd>
               </div>
             ))}

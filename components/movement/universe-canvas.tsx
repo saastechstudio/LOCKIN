@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Bloom, EffectComposer } from "@react-three/postprocessing";
 import * as THREE from "three";
 
 import { HUBS } from "@/lib/movement/content";
@@ -25,11 +24,11 @@ import {
 
 const R = 2.4; // rayon du globe
 
-const WHITE = new THREE.Color("#ffffff");
-const EMERALD = new THREE.Color("#12d66f");
-const MINT = new THREE.Color("#5cf2a0");
-const LIME = new THREE.Color("#b6ff6e");
-const FOREST = new THREE.Color("#1f9d55");
+const INK = new THREE.Color("#0a0a0a");
+const EMERALD = new THREE.Color("#00c46a");
+const MINT = new THREE.Color("#00a85a");
+const LIME = new THREE.Color("#00e07a");
+const FOREST = new THREE.Color("#0b3d22");
 
 function rng(seed: number) {
   return () => {
@@ -92,8 +91,8 @@ function buildCloud(stride: number): Cloud {
     disperse.set([sx * k + (rand() - 0.5) * 6, sy * k + (rand() - 0.5) * 4, sz * 1.4 - 4 - rand() * 8], i * 3);
 
     const roll = rand();
-    // Blanc pour la lumière, plusieurs verts pour la vie du réseau.
-    c.copy(roll < 0.04 ? LIME : roll < 0.12 ? MINT : roll < 0.26 ? EMERALD : roll < 0.34 ? FOREST : WHITE);
+    // Encre noire pour les individus, vert tech pour la vie du réseau.
+    c.copy(roll < 0.04 ? LIME : roll < 0.12 ? MINT : roll < 0.26 ? EMERALD : roll < 0.34 ? FOREST : INK);
     color.set([c.r, c.g, c.b], i * 3);
     size[i] = rand() > 0.985 ? 2.8 : 0.55 + rand() * 1.05;
     seed[i] = rand();
@@ -278,7 +277,7 @@ const hubsFragment = /* glsl */ `
     float halo = smoothstep(0.5, 0.0, d) * 0.35;
     float r = 0.14 + 0.34 * vPhase;
     float ring = smoothstep(0.035, 0.0, abs(d - r)) * (1.0 - vPhase);
-    vec3 col = mix(uMint, vec3(1.0), core * 0.7 + vFocus * 0.2);
+    vec3 col = mix(uMint, vec3(0.04), core * 0.55 + vFocus * 0.15);
     gl_FragColor = vec4(col, (core + halo + ring) * vAlpha);
   }
 `;
@@ -399,7 +398,7 @@ function applyUniforms(m: Materials, cur: UniverseState, weave: number, time: nu
     m.hubs.uniforms.uFocus.value = universe.focus;
     m.arcs.uniforms.uTime.value = time;
     m.arcs.uniforms.uArcs.value = cur.arcs;
-    m.atmosphere.uniforms.uOpacity.value = 0.85 * cur.globe * Math.min(1.2, cur.bright);
+    m.atmosphere.uniforms.uOpacity.value = 0.5 * cur.globe * Math.min(1.2, cur.bright);
   m.occluder.opacity = cur.globe;
 
 }
@@ -539,7 +538,7 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
 
   const mats = useMemo(() => {
     const morph = () => ({ uDisperse: { value: 0 }, uGlobe: { value: 0 } });
-    const blend = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } as const;
+    const blend = { transparent: true, depthWrite: false, blending: THREE.NormalBlending } as const;
     return {
       points: new THREE.ShaderMaterial({
         ...blend,
@@ -557,13 +556,13 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
         ...blend,
         vertexShader: linesVertex,
         fragmentShader: linesFragment,
-        uniforms: { ...morph(), uColor: { value: new THREE.Color("#3ee68c") }, uOpacity: { value: 0 }, uProgress: { value: 0 } },
+        uniforms: { ...morph(), uColor: { value: new THREE.Color("#00c46a") }, uOpacity: { value: 0 }, uProgress: { value: 0 } },
       }),
       net: new THREE.ShaderMaterial({
         ...blend,
         vertexShader: linesVertex,
         fragmentShader: linesFragment,
-        uniforms: { ...morph(), uColor: { value: new THREE.Color("#1fcf74") }, uOpacity: { value: 0 }, uProgress: { value: 1.2 } },
+        uniforms: { ...morph(), uColor: { value: new THREE.Color("#0a0a0a") }, uOpacity: { value: 0 }, uProgress: { value: 1.2 } },
       }),
       hubs: new THREE.ShaderMaterial({
         ...blend,
@@ -592,12 +591,12 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
         uniforms: { uOpacity: { value: 0 }, uGreen: { value: EMERALD.clone() } },
       }),
       // La Terre elle-même : un noir opaque qui masque le ciel derrière le globe.
-      occluder: new THREE.MeshBasicMaterial({ color: "#0f4f28", transparent: true, opacity: 0, depthWrite: false }),
+      occluder: new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0, depthWrite: false }),
       sky: new THREE.PointsMaterial({
-        size: 0.18,
-        color: "#e3fff0",
+        size: 0.14,
+        color: "#0a0a0a",
         transparent: true,
-        opacity: 0.55,
+        opacity: 0.22,
         depthWrite: false,
         sizeAttenuation: true,
       }),
@@ -682,20 +681,15 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
 export default function UniverseCanvas({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
   return (
     <Canvas
+      // Pas de tone mapping : le blanc de la page et celui du globe doivent être identiques.
+      flat
       dpr={[1, mobile ? 1.5 : 1.75]}
       camera={{ fov: 45, position: [0, 0, 9], near: 0.1, far: 220 }}
-      gl={{ antialias: false, powerPreference: "high-performance", alpha: false }}
+      gl={{ antialias: true, powerPreference: "high-performance", alpha: false }}
       fallback={null}
     >
-      <color attach="background" args={["#166534"]} />
+      <color attach="background" args={["#ffffff"]} />
       <World mobile={mobile} reduced={reduced} />
-      {!mobile ? (
-        <EffectComposer multisampling={0}>
-          <Bloom mipmapBlur intensity={0.85} luminanceThreshold={0.45} luminanceSmoothing={0.35} radius={0.75} />
-        </EffectComposer>
-      ) : (
-        <></>
-      )}
     </Canvas>
   );
 }

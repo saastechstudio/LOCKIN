@@ -73,20 +73,20 @@ export function Hubs() {
     <section id="hubs" ref={ref} aria-labelledby="hubs-title" className="relative h-[230vh]">
       <div className="sticky top-0 flex h-[100svh] items-end pb-8 lg:items-center lg:pb-0">
         <div className="mv-container">
-          <div className="max-w-[520px] max-lg:mx-auto max-lg:rounded-3xl max-lg:bg-mv-deep/60 max-lg:p-5 max-lg:backdrop-blur-xl">
+          <div className="max-w-[520px] max-lg:mx-auto max-lg:rounded-3xl max-lg:bg-white/80 max-lg:p-5 max-lg:backdrop-blur-xl">
             <p data-hubs-reveal className="mv-eyebrow">
               Les hubs mondiaux
             </p>
             <h2 id="hubs-title" data-hubs-reveal className="mv-display mt-4 text-[clamp(2rem,4.4vw,4rem)] text-balance">
               Une communauté dans chaque ville.{" "}
-              <span className="mv-serif !font-normal text-white/65">Un réseau sur toute la planète.</span>
+              <span className="mv-serif !font-normal text-mv-ink/65">Un réseau sur toute la planète.</span>
             </h2>
 
             <div data-hubs-reveal className="mt-6 hidden items-end gap-4 sm:flex lg:mt-8">
               <span className="mv-display mv-mint-text text-[clamp(2.4rem,4vw,3.6rem)]" aria-live="polite">
                 {hub.name}
               </span>
-              <span className="pb-2 text-[11px] tracking-[0.2em] text-white/45 uppercase">
+              <span className="pb-2 text-[11px] tracking-[0.2em] text-mv-ink/45 uppercase">
                 {hub.country} · {coord(hub.lat, "N", "S")} · {coord(hub.lon, "E", "O")}
               </span>
             </div>
@@ -94,7 +94,7 @@ export function Hubs() {
             <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 lg:mt-8">
               {HUB_REGIONS.map((region) => (
                 <div key={region}>
-                  <p data-hubs-reveal className="mb-2 text-[10px] tracking-[0.3em] text-white/35 uppercase">
+                  <p data-hubs-reveal className="mb-2 text-[10px] tracking-[0.3em] text-mv-ink/35 uppercase">
                     {region}
                   </p>
                   <ul className="flex flex-wrap gap-1.5">
@@ -110,8 +110,8 @@ export function Hubs() {
                             onClick={() => select(i)}
                             className={`rounded-full border px-2.5 py-1 text-[12px] transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mv-mint ${
                               i === active
-                                ? "border-mv-mint/70 bg-mv-mint/15 text-white shadow-[0_0_24px_-4px_rgba(92,242,160,0.6)]"
-                                : "border-white/10 bg-white/[0.03] text-white/65 hover:border-white/30 hover:text-white"
+                                ? "border-mv-mint/70 bg-mv-mint/15 text-mv-ink shadow-[0_0_24px_-4px_rgba(92,242,160,0.6)]"
+                                : "border-mv-ink/10 bg-mv-ink/[0.03] text-mv-ink/65 hover:border-mv-ink/30 hover:text-mv-ink"
                             }`}
                           >
                             {h.name}
@@ -124,8 +124,8 @@ export function Hubs() {
               ))}
             </div>
 
-            <p data-hubs-reveal className="mt-6 text-[13px] text-white/45 lg:mt-8">
-              17 villes. 3 continents. <span className="text-white/75">Et ce n&apos;est que le début.</span>
+            <p data-hubs-reveal className="mt-6 text-[13px] text-mv-ink/45 lg:mt-8">
+              17 villes. 3 continents. <span className="text-mv-ink/75">Et ce n&apos;est que le début.</span>
             </p>
           </div>
         </div>

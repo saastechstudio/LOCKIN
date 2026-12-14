@@ -49,10 +49,10 @@ export function MovementNav() {
       style={{ transform: hidden ? "translateY(-110%)" : "translateY(0)" }}
     >
       <div
-        className={`transition-colors duration-700 ${solid ? "border-b border-white/[0.06] bg-mv-deep/50 backdrop-blur-2xl" : ""}`}
+        className={`transition-colors duration-700 ${solid ? "border-b border-mv-ink/[0.06] bg-white/75 backdrop-blur-2xl" : ""}`}
       >
         <nav aria-label="Navigation principale" className="mv-container flex h-[72px] items-center justify-between">
-          <Link href="#hero" aria-label="LOCKIN, retour en haut" className="text-[13px] text-white">
+          <Link href="#hero" aria-label="LOCKIN, retour en haut" className="text-[13px] text-mv-ink">
             <LockinWordmark />
           </Link>
           <ul className="hidden items-center gap-9 lg:flex">
@@ -60,7 +60,7 @@ export function MovementNav() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="text-[12px] font-medium tracking-[0.16em] text-white/55 uppercase transition-colors hover:text-white"
+                  className="text-[12px] font-medium tracking-[0.16em] text-mv-ink/55 uppercase transition-colors hover:text-mv-ink"
                 >
                   {l.label}
                 </a>

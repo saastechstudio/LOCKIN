@@ -12,21 +12,21 @@ const LINKS = [
 
 export function MovementFooter() {
   return (
-    <footer className="relative border-t border-white/[0.06] bg-mv-deep/70 py-12 backdrop-blur-xl">
+    <footer className="relative border-t border-mv-ink/[0.06] bg-white/85 py-12 backdrop-blur-xl">
       <div className="mv-container flex flex-col items-center justify-between gap-8 md:flex-row">
-        <LockinWordmark className="text-[13px] text-white" />
+        <LockinWordmark className="text-[13px] text-mv-ink" />
         <nav aria-label="Liens secondaires">
           <ul className="flex flex-wrap justify-center gap-x-7 gap-y-3">
             {LINKS.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="text-[12px] tracking-[0.12em] text-white/45 uppercase transition-colors hover:text-white">
+                <Link href={l.href} className="text-[12px] tracking-[0.12em] text-mv-ink/45 uppercase transition-colors hover:text-mv-ink">
                   {l.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <p className="text-[12px] text-white/35">© {new Date().getFullYear()} LOCKIN</p>
+        <p className="text-[12px] text-mv-ink/35">© {new Date().getFullYear()} LOCKIN</p>
       </div>
     </footer>
   );

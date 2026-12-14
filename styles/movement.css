@@ -1,34 +1,35 @@
 /*
  * LOCKIN — le mouvement (/mouvement). Expérience immersive.
  *
- * Noir absolu, écriture blanche, et le vert sous toutes ses nuances :
- * vert électrique (action), émeraude, menthe néon (accents), lime
- * (étincelles), vert forêt (profondeur). Dégradés vivants, verre liquide,
- * lumière volumétrique. Utilitaires préfixés mv- : ils ne croisent ni le
+ * Fond blanc, encre noire, vert tech : vert électrique (action, lueurs),
+ * vert signal (texte d'accent, lisible sur blanc), vert néon (étincelles).
+ * Dégradés vivants, verre clair, lumière douce. Utilitaires préfixés mv- : ils ne croisent ni le
  * club (club-*) ni le Life OS (lk-*). Importé depuis app/globals.css.
  */
 
 :root {
   --mv-black: #000000;
-  /* Le fond : un vert forêt profond, éclairé de l'intérieur. */
-  --mv-bg: #166534;
-  --mv-deep: #0e4423;
-  --mv-glow: #1f8f4a;
+  /* Le fond : blanc pur. L'encre : noir. Le signal : vert tech. */
+  --mv-bg: #ffffff;
+  --mv-ink: #0a0a0a;
+  --mv-deep: #0a0a0a;
+  --mv-glow: #00e07a;
   --mv-white: #ffffff;
-  --mv-mist: rgba(255, 255, 255, 0.62);
-  --mv-faint: rgba(255, 255, 255, 0.38);
-  --mv-line: rgba(255, 255, 255, 0.1);
-  --mv-mint: #5cf2a0;
-  --mv-mint-soft: #c9ffdf;
-  --mv-green: #12d66f;
-  --mv-green-soft: #9af7c3;
-  --mv-lime: #b6ff6e;
+  --mv-mist: rgba(10, 10, 10, 0.62);
+  --mv-faint: rgba(10, 10, 10, 0.45);
+  --mv-line: rgba(10, 10, 10, 0.1);
+  --mv-mint: #00a85a; /* vert signal : accents de texte */
+  --mv-mint-soft: #6fe8a8;
+  --mv-green: #00c46a; /* vert électrique : action, lueurs */
+  --mv-green-soft: #8ff0bd;
+  --mv-lime: #00e07a; /* vert néon */
   --mv-forest: #0b3d22;
   --mv-ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
   --color-mv-black: var(--mv-black);
+  --color-mv-ink: var(--mv-ink);
   --color-mv-bg: var(--mv-bg);
   --color-mv-deep: var(--mv-deep);
   --color-mv-glow: var(--mv-glow);
@@ -46,15 +47,15 @@
 
 .mv {
   background: var(--mv-bg);
-  color: var(--mv-white);
+  color: var(--mv-ink);
   font-family: var(--font-geist), var(--font-inter), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 .mv ::selection {
-  background: var(--mv-mint);
-  color: var(--mv-black);
+  background: var(--mv-green);
+  color: var(--mv-white);
 }
 
 .mv-container {
@@ -97,7 +98,7 @@
 }
 
 .mv-mint-text {
-  background: linear-gradient(100deg, #d9ffb0 0%, var(--mv-lime) 22%, #ffffff 42%, var(--mv-mint-soft) 62%, #8dffbf 82%, #d9ffb0 100%);
+  background: linear-gradient(100deg, #008f4c 0%, var(--mv-green) 25%, var(--mv-lime) 45%, #0a7a44 70%, #008f4c 100%);
   background-size: 220% 100%;
   animation: mv-flow 9s ease-in-out infinite alternate;
   -webkit-background-clip: text;
@@ -106,7 +107,7 @@
 }
 
 .mv-green-text {
-  background: linear-gradient(100deg, var(--mv-green-soft) 0%, #ffffff 30%, var(--mv-lime) 52%, var(--mv-green) 75%, var(--mv-mint-soft) 100%);
+  background: linear-gradient(100deg, var(--mv-ink) 0%, var(--mv-ink) 25%, var(--mv-mint) 50%, var(--mv-lime) 70%, var(--mv-ink) 100%);
   background-size: 220% 100%;
   animation: mv-flow 7s ease-in-out infinite alternate;
   -webkit-background-clip: text;
@@ -119,10 +120,10 @@
   to { background-position: 100% 50%; }
 }
 
-/* Lumière qui balaie le logo : chaque lettre porte sa bande dorée,
+/* Lumière qui balaie le logo : chaque lettre porte sa bande verte,
  * décalée par --i ; --sheen (sur le parent) est piloté par GSAP. */
 .mv-sheen-l {
-  background: linear-gradient(105deg, transparent 40%, var(--mv-mint-soft) 50%, transparent 60%) no-repeat #ffffff;
+  background: linear-gradient(105deg, transparent 40%, var(--mv-lime) 50%, transparent 60%) no-repeat var(--mv-ink);
   background-size: 300% 100%;
   background-position: calc(var(--sheen, 90%) + var(--i, 0) * 12%) 0;
   -webkit-background-clip: text;
@@ -135,13 +136,12 @@
 .mv-glass {
   position: relative;
   background:
-    linear-gradient(140deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.045)),
-    rgba(12, 60, 30, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+    linear-gradient(140deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.7) 45%, rgba(246, 252, 248, 0.85));
+  border: 1px solid rgba(10, 10, 10, 0.08);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
-    0 30px 80px -20px rgba(2, 16, 7, 0.75);
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 1px 2px rgba(10, 10, 10, 0.04),
+    0 24px 60px -24px rgba(10, 40, 24, 0.22);
   backdrop-filter: blur(22px) saturate(160%);
   -webkit-backdrop-filter: blur(22px) saturate(160%);
 }
@@ -152,7 +152,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.09), transparent 50%);
+  background: radial-gradient(120% 80% at 0% 0%, rgba(0, 224, 122, 0.07), transparent 50%);
 }
 
 /* Bordure vivante : menthe et émeraude qui tournent autour de la carte. */
@@ -226,32 +226,30 @@
 }
 
 .mv-btn-primary {
-  background: var(--mv-white);
-  color: var(--mv-black);
+  background: var(--mv-ink);
+  color: var(--mv-white);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.4),
-    0 10px 40px -8px rgba(18, 214, 111, 0.55),
-    0 0 80px -10px rgba(92, 242, 160, 0.35);
+    0 0 0 1px rgba(0, 224, 122, 0.35),
+    0 10px 40px -10px rgba(0, 196, 106, 0.55);
 }
 
 .mv-btn-primary:hover {
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.6),
-    0 14px 60px -6px rgba(18, 214, 111, 0.8),
-    0 0 120px -10px rgba(92, 242, 160, 0.55);
+    0 0 0 1px rgba(0, 224, 122, 0.8),
+    0 14px 60px -8px rgba(0, 196, 106, 0.75);
 }
 
 .mv-btn-ghost {
-  color: var(--mv-white);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.03);
+  color: var(--mv-ink);
+  border: 1px solid rgba(10, 10, 10, 0.18);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
 .mv-btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.09);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 196, 106, 0.08);
+  border-color: var(--mv-green);
 }
 
 .mv-btn-giant {
@@ -268,7 +266,7 @@
   position: fixed;
   inset: -50%;
   z-index: 60;
-  opacity: 0.06;
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: mv-grain 1s steps(6) infinite;
 }
@@ -285,24 +283,21 @@
 /* Fond de secours (avant WebGL, ou sans WebGL). */
 .mv-sky {
   background:
-    radial-gradient(60% 50% at 50% 45%, rgba(18, 214, 111, 0.16), transparent 70%),
-    radial-gradient(40% 35% at 75% 75%, rgba(182, 255, 110, 0.07), transparent 70%),
-    radial-gradient(45% 40% at 20% 20%, rgba(31, 143, 74, 0.35), transparent 70%),
+    radial-gradient(60% 50% at 50% 45%, rgba(0, 224, 122, 0.08), transparent 70%),
     var(--mv-bg);
 }
 
 .mv-vignette {
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(10, 52, 26, 0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(236, 248, 241, 0.6) 100%);
 }
 
-/* Lumière vivante : des nappes vertes qui dérivent lentement sur le fond. */
+/* Lumière vivante : des nappes de vert tech qui dérivent lentement sur le fond. */
 .mv-aurora {
   background:
-    radial-gradient(40% 35% at var(--mv-ax, 25%) 20%, rgba(74, 222, 128, 0.24), transparent 70%),
-    radial-gradient(45% 40% at var(--mv-bx, 80%) 75%, rgba(182, 255, 110, 0.1), transparent 70%),
-    radial-gradient(55% 45% at 50% 110%, rgba(18, 214, 111, 0.18), transparent 70%);
+    radial-gradient(40% 35% at var(--mv-ax, 25%) 20%, rgba(0, 224, 122, 0.09), transparent 70%),
+    radial-gradient(45% 40% at var(--mv-bx, 80%) 75%, rgba(0, 196, 106, 0.07), transparent 70%),
+    radial-gradient(55% 45% at 50% 110%, rgba(0, 224, 122, 0.08), transparent 70%);
   animation: mv-aurora 22s ease-in-out infinite alternate;
-  mix-blend-mode: screen;
 }
 
 @property --mv-ax {

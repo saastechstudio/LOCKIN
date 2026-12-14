@@ -91,10 +91,10 @@ export function Hero() {
     >
       <div data-hero-inner className="mv-container relative flex flex-col items-center text-center">
         <div data-quote className="mv-pre origin-center">
-          <p data-quote-1 className="text-[clamp(1.05rem,2.1vw,1.6rem)] font-light tracking-[-0.01em] text-white/70">
+          <p data-quote-1 className="text-[clamp(1.05rem,2.1vw,1.6rem)] font-light tracking-[-0.01em] text-mv-ink/70">
             <SplitWords text="Tu n'as pas besoin de plus d'informations." />
           </p>
-          <p data-quote-2 className="mv-serif mt-1 text-[clamp(1.5rem,3.2vw,2.6rem)] text-white">
+          <p data-quote-2 className="mv-serif mt-1 text-[clamp(1.5rem,3.2vw,2.6rem)] text-mv-ink">
             <SplitWords text="Tu as besoin du" /> <span className="mv-w mv-mint-text pr-1">bon</span>{" "}
             <span className="mv-w mv-mint-text pr-1">environnement.</span>
           </p>
@@ -102,7 +102,7 @@ export function Hero() {
 
         <h1 id="hero-title" className="mt-10 flex flex-col items-center sm:mt-12">
           <span className="sr-only">LOCKIN — </span>
-          <span data-mark className="mv-pre mb-6 text-white">
+          <span data-mark className="mv-pre mb-6 text-mv-ink">
             <LockinMark className="size-12 sm:size-14" />
           </span>
           <span
@@ -122,7 +122,7 @@ export function Hero() {
           </span>
           <span
             data-tagline
-            className="mv-pre mt-8 block max-w-[54rem] text-[clamp(0.72rem,1.25vw,0.95rem)] font-medium tracking-[0.26em] text-white/80 uppercase"
+            className="mv-pre mt-8 block max-w-[54rem] text-[clamp(0.72rem,1.25vw,0.95rem)] font-medium tracking-[0.26em] text-mv-ink/80 uppercase"
           >
             Le premier réseau francophone mondial dédié à la progression.
           </span>
@@ -139,9 +139,9 @@ export function Hero() {
       </div>
 
       <div data-cue aria-hidden className="mv-pre absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 [@media(max-height:920px)]:hidden">
-        <span className="text-[10px] tracking-[0.4em] text-white/40 uppercase">Défiler</span>
-        <span className="relative h-12 w-px overflow-hidden bg-white/10">
-          <span className="absolute inset-x-0 top-0 h-1/2 animate-[mv-cue_2.2s_var(--mv-ease)_infinite] bg-gradient-to-b from-transparent to-white" />
+        <span className="text-[10px] tracking-[0.4em] text-mv-ink/40 uppercase">Défiler</span>
+        <span className="relative h-12 w-px overflow-hidden bg-mv-ink/10">
+          <span className="absolute inset-x-0 top-0 h-1/2 animate-[mv-cue_2.2s_var(--mv-ease)_infinite] bg-gradient-to-b from-transparent to-mv-ink" />
         </span>
       </div>
     </section>

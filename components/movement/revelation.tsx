@@ -51,10 +51,10 @@ export function Revelation() {
           {/* Halo sombre : le texte reste lisible devant le globe. */}
           <div
             aria-hidden
-            className="absolute top-1/2 left-1/2 -z-10 h-[70%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-mv-deep/55 blur-[80px]"
+            className="absolute top-1/2 left-1/2 -z-10 h-[70%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/75 blur-[80px]"
           />
           <h2 id="revelation-title" className="mv-display">
-            <span data-r1 className="block text-[clamp(1.8rem,4.6vw,4.2rem)] text-white/80">
+            <span data-r1 className="block text-[clamp(1.8rem,4.6vw,4.2rem)] text-mv-ink/80">
               <SplitWords text="Le problème n'est pas toi." />
             </span>
             <span data-r2 className="mt-3 block text-[clamp(2.6rem,8.4vw,8.6rem)] leading-[0.92]">
@@ -70,8 +70,8 @@ export function Revelation() {
               {CONTAGION_STAT.value}
             </span>
             <figcaption>
-              <span className="block text-[14px] leading-snug text-white/80">{CONTAGION_STAT.label}</span>
-              <span className="mt-2 block text-[11px] text-white/35">Source : {CONTAGION_STAT.source}</span>
+              <span className="block text-[14px] leading-snug text-mv-ink/80">{CONTAGION_STAT.label}</span>
+              <span className="mt-2 block text-[11px] text-mv-ink/35">Source : {CONTAGION_STAT.source}</span>
             </figcaption>
           </figure>
         </div>
