@@ -95,8 +95,8 @@ export function Hero() {
             <SplitWords text="Tu n'as pas besoin de plus d'informations." />
           </p>
           <p data-quote-2 className="mv-serif mt-1 text-[clamp(1.5rem,3.2vw,2.6rem)] text-white">
-            <SplitWords text="Tu as besoin du" /> <span className="mv-w mv-gold-text pr-1">bon</span>{" "}
-            <span className="mv-w mv-gold-text pr-1">environnement.</span>
+            <SplitWords text="Tu as besoin du" /> <span className="mv-w mv-mint-text pr-1">bon</span>{" "}
+            <span className="mv-w mv-mint-text pr-1">environnement.</span>
           </p>
         </div>
 

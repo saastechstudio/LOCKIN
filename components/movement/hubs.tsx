@@ -83,7 +83,7 @@ export function Hubs() {
             </h2>
 
             <div data-hubs-reveal className="mt-6 hidden items-end gap-4 sm:flex lg:mt-8">
-              <span className="mv-display mv-gold-text text-[clamp(2.4rem,4vw,3.6rem)]" aria-live="polite">
+              <span className="mv-display mv-mint-text text-[clamp(2.4rem,4vw,3.6rem)]" aria-live="polite">
                 {hub.name}
               </span>
               <span className="pb-2 text-[11px] tracking-[0.2em] text-white/45 uppercase">
@@ -108,9 +108,9 @@ export function Hubs() {
                             onMouseEnter={() => select(i)}
                             onFocus={() => select(i)}
                             onClick={() => select(i)}
-                            className={`rounded-full border px-2.5 py-1 text-[12px] transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mv-gold ${
+                            className={`rounded-full border px-2.5 py-1 text-[12px] transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mv-mint ${
                               i === active
-                                ? "border-mv-gold/70 bg-mv-gold/15 text-white shadow-[0_0_24px_-4px_rgba(216,180,106,0.6)]"
+                                ? "border-mv-mint/70 bg-mv-mint/15 text-white shadow-[0_0_24px_-4px_rgba(92,242,160,0.6)]"
                                 : "border-white/10 bg-white/[0.03] text-white/65 hover:border-white/30 hover:text-white"
                             }`}
                           >

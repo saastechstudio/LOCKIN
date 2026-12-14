@@ -9,9 +9,9 @@ import { useMotion } from "./use-motion";
 
 const VISUALS = { plateforme: PlatformVisual, trip: TripVisual, invest: InvestVisual };
 const AMBIENT = {
-  plateforme: "radial-gradient(50% 50% at 70% 50%, rgba(59,123,255,0.28), transparent 70%)",
-  trip: "radial-gradient(50% 50% at 70% 60%, rgba(216,180,106,0.24), transparent 70%)",
-  invest: "radial-gradient(50% 50% at 70% 40%, rgba(241,223,180,0.2), transparent 70%)",
+  plateforme: "radial-gradient(50% 50% at 70% 50%, rgba(18,214,111,0.28), transparent 70%)",
+  trip: "radial-gradient(50% 50% at 70% 60%, rgba(92,242,160,0.24), transparent 70%)",
+  invest: "radial-gradient(50% 50% at 70% 40%, rgba(201,255,223,0.2), transparent 70%)",
 };
 
 /**
@@ -116,7 +116,7 @@ export function Pillars() {
                   <div className="mv-glass mv-aura mx-auto grid w-full max-w-[1180px] items-center gap-8 overflow-hidden rounded-[36px] p-6 sm:p-10 lg:w-[min(1180px,88vw)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:p-14">
                     <div className="relative z-10">
                       <div className="flex items-baseline gap-4">
-                        <span className="mv-display mv-gold-text text-[15px] tracking-[0.2em]">{p.index}</span>
+                        <span className="mv-display mv-mint-text text-[15px] tracking-[0.2em]">{p.index}</span>
                         <span className="mv-eyebrow">{p.kicker}</span>
                       </div>
                       <h3 id={`pilier-${p.id}`} className="mv-display mt-5 text-[clamp(2.4rem,5.2vw,5rem)]">

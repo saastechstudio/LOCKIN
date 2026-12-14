@@ -14,7 +14,7 @@ function Track({ kind }: { kind: (typeof YEAR_ROWS)[number]["kind"] }) {
       <div className="relative h-3">
         <span
           data-fill
-          className="absolute inset-y-[5px] left-0 w-full origin-left rounded-full bg-gradient-to-r from-mv-blue via-mv-blue-soft to-white shadow-[0_0_20px_rgba(59,123,255,0.7)]"
+          className="absolute inset-y-[5px] left-0 w-full origin-left rounded-full bg-gradient-to-r from-mv-green via-mv-green-soft to-white shadow-[0_0_20px_rgba(18,214,111,0.7)]"
         />
       </div>
     );
@@ -32,9 +32,9 @@ function Track({ kind }: { kind: (typeof YEAR_ROWS)[number]["kind"] }) {
             data-pos={left / 100}
             className={`absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full ${
               kind === "summit"
-                ? "size-5 bg-mv-gold shadow-[0_0_30px_8px_rgba(216,180,106,0.55)]"
+                ? "size-5 bg-mv-mint shadow-[0_0_30px_8px_rgba(92,242,160,0.55)]"
                 : kind === "trips"
-                  ? "size-2.5 rotate-45 !rounded-[2px] bg-mv-gold-soft shadow-[0_0_14px_rgba(241,223,180,0.7)]"
+                  ? "size-2.5 rotate-45 !rounded-[2px] bg-mv-mint-soft shadow-[0_0_14px_rgba(201,255,223,0.7)]"
                   : "size-2 bg-white shadow-[0_0_12px_rgba(255,255,255,0.8)]"
             }`}
             style={{ left: `${left}%` }}
@@ -90,7 +90,7 @@ export function Year() {
             <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 left-[320px] hidden lg:block">
               <span
                 data-head
-                className="absolute inset-y-0 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/70 to-transparent shadow-[0_0_24px_4px_rgba(143,178,255,0.45)]"
+                className="absolute inset-y-0 w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/70 to-transparent shadow-[0_0_24px_4px_rgba(154,247,195,0.45)]"
                 style={{ left: "0%" }}
               />
             </div>
@@ -108,14 +108,14 @@ export function Year() {
               {YEAR_ROWS.map((row) => (
                 <div key={row.title} className="flex flex-col gap-4 lg:flex-row lg:items-center lg:gap-10">
                   <div className="lg:w-[280px] lg:shrink-0">
-                    <p className="text-[10px] tracking-[0.3em] text-mv-gold uppercase">{row.cadence}</p>
+                    <p className="text-[10px] tracking-[0.3em] text-mv-mint uppercase">{row.cadence}</p>
                     <p className="mt-1.5 text-[18px] font-medium text-white">{row.title}</p>
                     <p className="mt-1 text-[13px] text-white/45">{row.detail}</p>
                   </div>
                   <div className="flex-1">
                     <Track kind={row.kind} />
                     {row.kind === "summit" ? (
-                      <p data-summit-label className="mt-3 text-right text-[11px] tracking-[0.2em] text-mv-gold-soft uppercase">
+                      <p data-summit-label className="mt-3 text-right text-[11px] tracking-[0.2em] text-mv-mint-soft uppercase">
                         Le grand rassemblement mondial
                       </p>
                     ) : null}

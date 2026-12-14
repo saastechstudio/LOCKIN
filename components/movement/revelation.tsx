@@ -45,7 +45,7 @@ export function Revelation() {
           data-flash
           aria-hidden
           className="pointer-events-none absolute top-1/2 left-1/2 size-[80vmin] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-0"
-          style={{ background: "radial-gradient(circle, rgba(143,178,255,0.35), rgba(59,123,255,0.08) 45%, transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(154,247,195,0.35), rgba(18,214,111,0.08) 45%, transparent 70%)" }}
         />
         <div data-r-inner className="mv-container relative text-center">
           {/* Halo sombre : le texte reste lisible devant le globe. */}
@@ -59,14 +59,14 @@ export function Revelation() {
             </span>
             <span data-r2 className="mt-3 block text-[clamp(2.6rem,8.4vw,8.6rem)] leading-[0.92]">
               <SplitWords text="Le problème est" />{" "}
-              <span className="mv-w mv-serif mv-blue-text pr-3 !font-normal">ton environnement.</span>
+              <span className="mv-w mv-serif mv-green-text pr-3 !font-normal">ton environnement.</span>
             </span>
           </h2>
           <figure
             data-contagion
             className="mv-glass mx-auto mt-12 max-w-[640px] rounded-3xl px-6 py-5 text-left sm:flex sm:items-center sm:gap-7 sm:px-8"
           >
-            <span className="mv-display mv-gold-text block shrink-0 text-[clamp(2.6rem,5vw,3.6rem)]">
+            <span className="mv-display mv-mint-text block shrink-0 text-[clamp(2.6rem,5vw,3.6rem)]">
               {CONTAGION_STAT.value}
             </span>
             <figcaption>

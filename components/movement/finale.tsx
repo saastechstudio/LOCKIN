@@ -63,7 +63,7 @@ export function Finale() {
             <SplitWords text="Ton futur dépend des personnes que tu rencontres aujourd'hui." />
           </p>
           <p data-f2 className="mv-serif mt-6 text-[clamp(1.6rem,3.4vw,3rem)] text-white/80">Trouve ton environnement.</p>
-          <p data-f3 className="mt-2 text-[clamp(1rem,1.6vw,1.25rem)] tracking-[0.3em] text-mv-gold-soft uppercase">
+          <p data-f3 className="mt-2 text-[clamp(1rem,1.6vw,1.25rem)] tracking-[0.3em] text-mv-mint-soft uppercase">
             Rejoins le mouvement.
           </p>
           <h2 id="final-title" data-f-logo className="mv-display mt-10 text-[clamp(4rem,14vw,12rem)] leading-[0.85]">

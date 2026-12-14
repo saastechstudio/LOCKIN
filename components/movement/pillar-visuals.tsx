@@ -20,12 +20,12 @@ export function PlatformVisual() {
       <defs>
         <radialGradient id="pv-core" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="35%" stopColor="#8fb2ff" />
-          <stop offset="100%" stopColor="#3b7bff" stopOpacity="0" />
+          <stop offset="35%" stopColor="#9af7c3" />
+          <stop offset="100%" stopColor="#12d66f" stopOpacity="0" />
         </radialGradient>
         <linearGradient id="pv-line" x1="0" x2="1">
-          <stop offset="0%" stopColor="#3b7bff" stopOpacity="0.1" />
-          <stop offset="100%" stopColor="#8fb2ff" stopOpacity="0.7" />
+          <stop offset="0%" stopColor="#12d66f" stopOpacity="0.1" />
+          <stop offset="100%" stopColor="#9af7c3" stopOpacity="0.7" />
         </linearGradient>
       </defs>
       <circle cx="200" cy="200" r="92" fill="none" stroke="rgba(255,255,255,0.08)" />
@@ -36,7 +36,7 @@ export function PlatformVisual() {
           return (
             <g key={i}>
               <line x1={p.x} y1={p.y} x2={q.x} y2={q.y} stroke="url(#pv-line)" strokeWidth="1" className="mv-pulse-line" />
-              <circle cx={p.x} cy={p.y} r={i % 4 === 0 ? 5 : 3.2} fill={i % 5 === 0 ? "#d8b46a" : "#ffffff"} opacity={0.9} />
+              <circle cx={p.x} cy={p.y} r={i % 4 === 0 ? 5 : 3.2} fill={i % 5 === 0 ? "#5cf2a0" : "#ffffff"} opacity={0.9} />
             </g>
           );
         })}
@@ -44,7 +44,7 @@ export function PlatformVisual() {
       <g className="mv-orbit" data-reverse="">
         {INNER.map((p, i) => (
           <g key={i}>
-            <line x1="200" y1="200" x2={p.x} y2={p.y} stroke="rgba(143,178,255,0.5)" strokeWidth="1.2" className="mv-pulse-line" />
+            <line x1="200" y1="200" x2={p.x} y2={p.y} stroke="rgba(154,247,195,0.5)" strokeWidth="1.2" className="mv-pulse-line" />
             <line
               x1={p.x}
               y1={p.y}
@@ -65,24 +65,24 @@ export function PlatformVisual() {
   );
 }
 
-/** Pilier 2 — l'horizon : un soleil d'or sur une mer électrique, dix jours. */
+/** Pilier 2 — l'horizon : un soleil menthe sur une mer émeraude, dix jours. */
 export function TripVisual() {
   return (
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="tv-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#000" />
-          <stop offset="70%" stopColor="#0a1a44" />
-          <stop offset="100%" stopColor="#3b7bff" stopOpacity="0.55" />
+          <stop offset="70%" stopColor="#05361d" />
+          <stop offset="100%" stopColor="#12d66f" stopOpacity="0.55" />
         </linearGradient>
         <radialGradient id="tv-sun" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#fff4d6" />
-          <stop offset="45%" stopColor="#f1dfb4" />
-          <stop offset="100%" stopColor="#d8b46a" />
+          <stop offset="0%" stopColor="#f0fff6" />
+          <stop offset="45%" stopColor="#c9ffdf" />
+          <stop offset="100%" stopColor="#5cf2a0" />
         </radialGradient>
         <radialGradient id="tv-glow" cx="50%" cy="100%" r="70%">
-          <stop offset="0%" stopColor="#d8b46a" stopOpacity="0.55" />
-          <stop offset="100%" stopColor="#d8b46a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#5cf2a0" stopOpacity="0.55" />
+          <stop offset="100%" stopColor="#5cf2a0" stopOpacity="0" />
         </radialGradient>
         <clipPath id="tv-clip">
           <rect x="20" y="20" width="360" height="360" rx="28" />
@@ -93,7 +93,7 @@ export function TripVisual() {
         <rect x="20" y="96" width="360" height="160" fill="url(#tv-glow)" />
         <circle cx="200" cy="256" r="70" fill="url(#tv-sun)" className="mv-breathe" />
         <path d="M20 256 L92 214 L140 236 L196 196 L250 232 L300 206 L380 248 L380 256 Z" fill="#000" opacity="0.85" />
-        <rect x="20" y="256" width="360" height="124" fill="#02040c" />
+        <rect x="20" y="256" width="360" height="124" fill="#010805" />
         {Array.from({ length: 11 }, (_, i) => (
           <rect
             key={i}
@@ -102,7 +102,7 @@ export function TripVisual() {
             width={(60 - i * 4.6) * 2}
             height="2.4"
             rx="1.2"
-            fill="#f1dfb4"
+            fill="#c9ffdf"
             opacity={0.75 - i * 0.06}
             className="mv-shimmer"
             style={{ animationDelay: `${i * 0.25}s` }}
@@ -112,13 +112,13 @@ export function TripVisual() {
       <rect x="20" y="20" width="360" height="360" rx="28" fill="none" stroke="rgba(255,255,255,0.12)" />
       {Array.from({ length: 10 }, (_, i) => (
         <g key={i}>
-          <circle cx={56 + i * 32} cy="52" r="4" fill={i === 9 ? "#d8b46a" : "#ffffff"} opacity={0.35 + i * 0.065} />
+          <circle cx={56 + i * 32} cy="52" r="4" fill={i === 9 ? "#5cf2a0" : "#ffffff"} opacity={0.35 + i * 0.065} />
         </g>
       ))}
       <text x="56" y="80" fill="rgba(255,255,255,0.5)" fontSize="10" letterSpacing="3">
         J1
       </text>
-      <text x="344" y="80" textAnchor="end" fill="#d8b46a" fontSize="10" letterSpacing="3">
+      <text x="344" y="80" textAnchor="end" fill="#5cf2a0" fontSize="10" letterSpacing="3">
         J10
       </text>
     </svg>
@@ -143,13 +143,13 @@ export function InvestVisual() {
     <svg viewBox="0 0 400 400" className="h-full w-full" aria-hidden>
       <defs>
         <linearGradient id="iv-area" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="#d8b46a" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#d8b46a" stopOpacity="0" />
+          <stop offset="0%" stopColor="#5cf2a0" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#5cf2a0" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="iv-line" x1="0" x2="1">
-          <stop offset="0%" stopColor="#8fb2ff" />
-          <stop offset="60%" stopColor="#f1dfb4" />
-          <stop offset="100%" stopColor="#d8b46a" />
+          <stop offset="0%" stopColor="#9af7c3" />
+          <stop offset="60%" stopColor="#c9ffdf" />
+          <stop offset="100%" stopColor="#5cf2a0" />
         </linearGradient>
       </defs>
       {Array.from({ length: 7 }, (_, i) => (
@@ -166,8 +166,8 @@ export function InvestVisual() {
         { p: pts[8], label: "Bâtir" },
       ].map(({ p, label }) => (
         <g key={label}>
-          <circle cx={p[0]} cy={p[1]} r="12" fill="#d8b46a" opacity="0.18" className="mv-breathe" />
-          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#000" stroke="#f1dfb4" strokeWidth="1.6" />
+          <circle cx={p[0]} cy={p[1]} r="12" fill="#5cf2a0" opacity="0.18" className="mv-breathe" />
+          <circle cx={p[0]} cy={p[1]} r="4.5" fill="#000" stroke="#c9ffdf" strokeWidth="1.6" />
           <text x={p[0]} y={p[1] - 20} textAnchor="middle" fill="rgba(255,255,255,0.8)" fontSize="11" letterSpacing="2">
             {label.toUpperCase()}
           </text>

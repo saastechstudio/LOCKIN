@@ -142,7 +142,7 @@ export function Problem() {
               >
                 {i === 3 ? (
                   <>
-                    Mais parce qu&apos;elles avancent <span className="mv-gold-text pr-2">seules.</span>
+                    Mais parce qu&apos;elles avancent <span className="mv-mint-text pr-2">seules.</span>
                   </>
                 ) : (
                   line

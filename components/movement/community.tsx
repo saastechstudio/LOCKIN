@@ -11,10 +11,10 @@ const MESSAGE =
   "Tu ne rejoins pas une plateforme. Tu rejoins des milliers de personnes qui refusent de construire leur vie seules.";
 
 const GRADIENTS = [
-  "linear-gradient(135deg,#3b7bff,#0b1a40)",
-  "linear-gradient(135deg,#d8b46a,#3a2a0c)",
-  "linear-gradient(135deg,#ffffff,#5a6a90)",
-  "linear-gradient(135deg,#8fb2ff,#d8b46a)",
+  "linear-gradient(135deg,#12d66f,#04301a)",
+  "linear-gradient(135deg,#5cf2a0,#06301a)",
+  "linear-gradient(135deg,#ffffff,#3f7a5a)",
+  "linear-gradient(135deg,#9af7c3,#5cf2a0)",
 ];
 
 function Card({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number }) {
@@ -33,7 +33,7 @@ function Card({ t, i }: { t: (typeof TESTIMONIALS)[number]; i: number }) {
           <span className="block text-[14px] font-medium text-white">{t.name}</span>
           <span className="block text-[12px] text-white/45">{t.city}</span>
         </span>
-        <span className="rounded-full border border-mv-gold/30 px-2.5 py-1 text-[10px] tracking-[0.16em] text-mv-gold-soft uppercase">
+        <span className="rounded-full border border-mv-mint/30 px-2.5 py-1 text-[10px] tracking-[0.16em] text-mv-mint-soft uppercase">
           {t.tag}
         </span>
       </figcaption>

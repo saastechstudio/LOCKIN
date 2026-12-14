@@ -26,8 +26,10 @@ import {
 const R = 2.4; // rayon du globe
 
 const WHITE = new THREE.Color("#ffffff");
-const BLUE = new THREE.Color("#3b7bff");
-const GOLD = new THREE.Color("#d8b46a");
+const EMERALD = new THREE.Color("#12d66f");
+const MINT = new THREE.Color("#5cf2a0");
+const LIME = new THREE.Color("#b6ff6e");
+const FOREST = new THREE.Color("#1f9d55");
 
 function rng(seed: number) {
   return () => {
@@ -90,7 +92,8 @@ function buildCloud(stride: number): Cloud {
     disperse.set([sx * k + (rand() - 0.5) * 6, sy * k + (rand() - 0.5) * 4, sz * 1.4 - 4 - rand() * 8], i * 3);
 
     const roll = rand();
-    c.copy(roll < 0.05 ? GOLD : roll < 0.24 ? BLUE : WHITE);
+    // Blanc pour la lumière, plusieurs verts pour la vie du réseau.
+    c.copy(roll < 0.04 ? LIME : roll < 0.12 ? MINT : roll < 0.26 ? EMERALD : roll < 0.34 ? FOREST : WHITE);
     color.set([c.r, c.g, c.b], i * 3);
     size[i] = rand() > 0.985 ? 2.8 : 0.55 + rand() * 1.05;
     seed[i] = rand();
@@ -265,7 +268,7 @@ const hubsVertex = /* glsl */ `
 `;
 
 const hubsFragment = /* glsl */ `
-  uniform vec3 uGold;
+  uniform vec3 uMint;
   varying float vAlpha;
   varying float vPhase;
   varying float vFocus;
@@ -275,7 +278,7 @@ const hubsFragment = /* glsl */ `
     float halo = smoothstep(0.5, 0.0, d) * 0.35;
     float r = 0.14 + 0.34 * vPhase;
     float ring = smoothstep(0.035, 0.0, abs(d - r)) * (1.0 - vPhase);
-    vec3 col = mix(uGold, vec3(1.0), core * 0.7 + vFocus * 0.2);
+    vec3 col = mix(uMint, vec3(1.0), core * 0.7 + vFocus * 0.2);
     gl_FragColor = vec4(col, (core + halo + ring) * vAlpha);
   }
 `;
@@ -298,8 +301,8 @@ const arcsVertex = /* glsl */ `
 const arcsFragment = /* glsl */ `
   uniform float uTime;
   uniform float uArcs;
-  uniform vec3 uBlue;
-  uniform vec3 uGold;
+  uniform vec3 uGreen;
+  uniform vec3 uMint;
   varying float vT;
   varying float vSeed;
   varying float vFacing;
@@ -307,7 +310,7 @@ const arcsFragment = /* glsl */ `
     float head = fract(uTime * 0.22 + vSeed);
     float tail = smoothstep(0.22, 0.0, head - vT) * step(vT, head);
     float drawn = step(vT, uArcs * 1.2 - vSeed * 0.2);
-    vec3 col = mix(uBlue, uGold, tail);
+    vec3 col = mix(uGreen, uMint, tail);
     float a = (0.16 + tail * 0.9) * drawn * uArcs * vFacing;
     gl_FragColor = vec4(col, a);
   }
@@ -323,12 +326,12 @@ const atmosphereVertex = /* glsl */ `
 
 const atmosphereFragment = /* glsl */ `
   uniform float uOpacity;
-  uniform vec3 uBlue;
+  uniform vec3 uGreen;
   varying vec3 vNormal;
   void main() {
     // Halo au bord seulement : nul face à la caméra, maximal à la silhouette.
     float rim = 1.0 - abs(dot(vNormal, vec3(0.0, 0.0, 1.0)));
-    gl_FragColor = vec4(uBlue, pow(rim, 5.0) * uOpacity);
+    gl_FragColor = vec4(uGreen, pow(rim, 5.0) * uOpacity);
   }
 `;
 
@@ -554,13 +557,13 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
         ...blend,
         vertexShader: linesVertex,
         fragmentShader: linesFragment,
-        uniforms: { ...morph(), uColor: { value: new THREE.Color("#6f9bff") }, uOpacity: { value: 0 }, uProgress: { value: 0 } },
+        uniforms: { ...morph(), uColor: { value: new THREE.Color("#3ee68c") }, uOpacity: { value: 0 }, uProgress: { value: 0 } },
       }),
       net: new THREE.ShaderMaterial({
         ...blend,
         vertexShader: linesVertex,
         fragmentShader: linesFragment,
-        uniforms: { ...morph(), uColor: { value: new THREE.Color("#4f86ff") }, uOpacity: { value: 0 }, uProgress: { value: 1.2 } },
+        uniforms: { ...morph(), uColor: { value: new THREE.Color("#1fcf74") }, uOpacity: { value: 0 }, uProgress: { value: 1.2 } },
       }),
       hubs: new THREE.ShaderMaterial({
         ...blend,
@@ -572,27 +575,27 @@ function World({ mobile, reduced }: { mobile: boolean; reduced: boolean }) {
           uFocus: { value: 0 },
           uScale: { value: 62 },
           uPixelRatio: { value: pixelRatio },
-          uGold: { value: GOLD.clone() },
+          uMint: { value: MINT.clone() },
         },
       }),
       arcs: new THREE.ShaderMaterial({
         ...blend,
         vertexShader: arcsVertex,
         fragmentShader: arcsFragment,
-        uniforms: { uTime: { value: 0 }, uArcs: { value: 0 }, uBlue: { value: BLUE.clone() }, uGold: { value: GOLD.clone() } },
+        uniforms: { uTime: { value: 0 }, uArcs: { value: 0 }, uGreen: { value: EMERALD.clone() }, uMint: { value: MINT.clone() } },
       }),
       atmosphere: new THREE.ShaderMaterial({
         ...blend,
         side: THREE.BackSide,
         vertexShader: atmosphereVertex,
         fragmentShader: atmosphereFragment,
-        uniforms: { uOpacity: { value: 0 }, uBlue: { value: BLUE.clone() } },
+        uniforms: { uOpacity: { value: 0 }, uGreen: { value: EMERALD.clone() } },
       }),
       // La Terre elle-même : un noir opaque qui masque le ciel derrière le globe.
       occluder: new THREE.MeshBasicMaterial({ color: "#000000", transparent: true, opacity: 0, depthWrite: false }),
       sky: new THREE.PointsMaterial({
         size: 0.18,
-        color: "#cfd8ff",
+        color: "#e3fff0",
         transparent: true,
         opacity: 0.55,
         depthWrite: false,

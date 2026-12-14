@@ -75,7 +75,7 @@ export function MovementNav() {
       <div
         ref={bar}
         aria-hidden
-        className="h-px origin-left bg-gradient-to-r from-mv-blue via-mv-gold-soft to-mv-gold"
+        className="h-px origin-left bg-gradient-to-r from-mv-green via-mv-mint-soft to-mv-mint"
         style={{ transform: "scaleX(0)" }}
       />
     </header>

@@ -9,7 +9,7 @@ export function LockinMark({ className }: { className?: string }) {
     <svg viewBox="0 0 32 32" fill="none" aria-hidden className={className}>
       <circle cx="16" cy="16" r="10.5" stroke="currentColor" strokeWidth="1.5" />
       <ellipse cx="16" cy="16" rx="15" ry="5.2" stroke="currentColor" strokeWidth="1" opacity=".5" transform="rotate(-24 16 16)" />
-      <circle cx="28.6" cy="10.4" r="1.9" fill="var(--mv-gold)" />
+      <circle cx="28.6" cy="10.4" r="1.9" fill="var(--mv-mint)" />
     </svg>
   );
 }

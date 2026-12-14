@@ -19,7 +19,7 @@ const KEY_OPENS = [
 
 const perMonth = (MEMBERSHIP_PRICE_EUR / 12).toFixed(2).replace(".", ",");
 
-/** La carte de membre : du verre et de l'or, qui suit la main. */
+/** La carte de membre : du verre noir et des verts vivants, qui suit la main. */
 function MemberCard() {
   const reduce = useReducedMotion();
   const mx = useMotionValue(0.5);
@@ -49,30 +49,30 @@ function MemberCard() {
     >
       <motion.div
         style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-        className="mv-aura relative mx-auto aspect-[1.586] w-full max-w-[460px] overflow-hidden rounded-[26px] border border-white/15 p-7 shadow-[0_40px_120px_-20px_rgba(59,123,255,0.45),0_0_80px_-20px_rgba(216,180,106,0.35)]"
+        className="mv-aura relative mx-auto aspect-[1.586] w-full max-w-[460px] overflow-hidden rounded-[26px] border border-white/15 p-7 shadow-[0_40px_120px_-20px_rgba(18,214,111,0.45),0_0_80px_-20px_rgba(92,242,160,0.35)]"
       >
         <div
           aria-hidden
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(135deg, #0b0b0d 0%, #16161a 40%, #0b0b0d 60%, #1b1610 100%), radial-gradient(80% 60% at 100% 0%, rgba(216,180,106,0.25), transparent)",
+              "linear-gradient(135deg, #0b0b0d 0%, #0d1a12 40%, #0b0b0d 60%, #07170e 100%), radial-gradient(80% 60% at 100% 0%, rgba(92,242,160,0.25), transparent)",
           }}
         />
         <motion.div aria-hidden className="absolute inset-0" style={{ background: glare }} />
         <div
           aria-hidden
           className="absolute -right-16 -bottom-24 size-72 rounded-full opacity-60 blur-2xl"
-          style={{ background: "radial-gradient(circle, rgba(59,123,255,0.5), transparent 70%)" }}
+          style={{ background: "radial-gradient(circle, rgba(18,214,111,0.5), transparent 70%)" }}
         />
         <div className="relative flex h-full flex-col justify-between" style={{ transform: "translateZ(40px)" }}>
           <div className="flex items-start justify-between">
             <span className="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.3em] text-white">
               <LockinMark className="size-6" /> LOCKIN
             </span>
-            <span className="text-[10px] tracking-[0.3em] text-mv-gold-soft uppercase">Membre</span>
+            <span className="text-[10px] tracking-[0.3em] text-mv-mint-soft uppercase">Membre</span>
           </div>
-          <div aria-hidden className="h-9 w-12 rounded-md bg-gradient-to-br from-[#f1dfb4] via-[#d8b46a] to-[#8a6a2e] opacity-90" />
+          <div aria-hidden className="h-9 w-12 rounded-md bg-gradient-to-br from-[#c9ffdf] via-[#5cf2a0] to-[#0b6b3a] opacity-90" />
           <div className="flex items-end justify-between">
             <div>
               <p className="text-[10px] tracking-[0.3em] text-white/40 uppercase">Accès</p>
@@ -105,7 +105,7 @@ export function Membership() {
       <div
         aria-hidden
         className="pointer-events-none absolute inset-x-0 top-1/2 h-[70vh] -translate-y-1/2"
-        style={{ background: "radial-gradient(50% 50% at 50% 50%, rgba(216,180,106,0.08), transparent 70%)" }}
+        style={{ background: "radial-gradient(50% 50% at 50% 50%, rgba(92,242,160,0.08), transparent 70%)" }}
       />
       <div className="mv-container relative grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
@@ -113,7 +113,7 @@ export function Membership() {
           <h2 id="adhesion-title" className="sr-only">
             Adhésion : {MEMBERSHIP_PRICE_EUR} euros par an
           </h2>
-          <p data-price aria-hidden className="mv-display mv-gold-text mt-6 text-[clamp(7rem,20vw,15rem)] leading-[0.8]">
+          <p data-price aria-hidden className="mv-display mv-mint-text mt-6 text-[clamp(7rem,20vw,15rem)] leading-[0.8]">
             {MEMBERSHIP_PRICE_EUR}€.
           </p>
           <div className="mt-8 space-y-2 text-[clamp(1.4rem,2.6vw,2.2rem)] leading-tight">
@@ -139,7 +139,7 @@ export function Membership() {
             <ul data-opens className="mt-4 space-y-3">
               {KEY_OPENS.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-[15px] text-white/85">
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-mv-gold shadow-[0_0_10px_rgba(216,180,106,0.9)]" />
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-mv-mint shadow-[0_0_10px_rgba(92,242,160,0.9)]" />
                   {item}
                 </li>
               ))}
